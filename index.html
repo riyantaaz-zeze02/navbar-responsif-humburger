@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Navbar Responsif - Pure CSS</title>
+
+  <!-- Menghubungkan file CSS eksternal -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- ============================================= -->
+  <!-- NAVBAR: Wadah utama untuk seluruh navigasi     -->
+  <!-- ============================================= -->
+  <nav class="navbar">
+
+    <!-- LOGO: Identitas brand/website di sisi kiri -->
+    <div class="logo">
+      <a href="#">YANTTT</a>
+    </div>
+
+    <!-- ============================================= -->
+    <!-- TRIK PURE CSS: Checkbox Rahasia               -->
+    <!-- ============================================= -->
+    <!-- 
+      Ini adalah inti dari hamburger menu tanpa JavaScript.
+      
+      Cara kerja:
+      1. Input checkbox ini akan DISEMBUNYIKAN secara visual (display: none di CSS).
+      2. Tapi checkbox tetap bisa dicentang/tidak dicentang lewat <label> di bawahnya.
+      3. Di CSS, kita pakai pseudo-class :checked untuk mendeteksi 
+         apakah checkbox sedang tercentang atau tidak.
+      4. Kalau tercentang → tampilkan menu. Kalau tidak → sembunyikan menu.
+      
+      Jadi kita bisa membuat interaksi "klik" tanpa JavaScript sama sekali!
+    -->
+    <input type="checkbox" id="menu-toggle">
+
+    <!-- 
+      TOMBOL HAMBURGER: Label yang terhubung ke checkbox di atas.
+      
+      Atribut "for" di label ini mengarah ke "id" checkbox (menu-toggle).
+      Jadi saat label ini diklik, checkbox akan otomatis tercentang/tidak tercentang.
+      Icon ☰ (trigram) dipakai sebagai simbol hamburger menu.
+      Icon ✕ akan muncul saat menu terbuka (diatur di CSS).
+    -->
+    <label for="menu-toggle" class="hamburger-btn">
+      <!-- Icon hamburger (3 garis) saat menu tertutup -->
+      <span class="icon-open">☰</span>
+      <!-- Icon silang (X) saat menu terbuka -->
+      <span class="icon-close">✕</span>
+    </label>
+
+    <!-- ============================================= -->
+    <!-- DAFTAR NAVIGASI: Link-link menu utama         -->
+    <!-- ============================================= -->
+    <!-- 
+      Daftar ini akan:
+      - Tampil HORIZONTAL (berjejer) di layar besar (desktop).
+      - Tampil VERTIKAL (ke bawah) dan TERSEMBUNYI di layar kecil (mobile).
+      - Muncul saat checkbox tercentang (hamburger diklik).
+      
+      PENTING: Elemen ini HARUS berada SETELAH checkbox di HTML,
+      karena CSS selector ~ (general sibling) hanya bisa memilih 
+      elemen yang ada SETELAH elemen target, bukan sebelumnya.
+    -->
+    <ul class="nav-links">
+      <li><a href="#">Home</a></li>
+      <li><a href="#">About</a></li>
+      <li><a href="#">Services</a></li>
+      <li><a href="#">Contact</a></li>
+
+      <!-- 
+        TOMBOL CTA (Call-To-Action): Tombol ajakan aksi.
+        Diletakkan di dalam <ul> agar ikut tersembunyi/tampil 
+        bersama menu saat di layar kecil.
+      -->
+      <li>
+        <a href="#" class="cta-button">Sign Up</a>
+      </li>
+    </ul>
+
+  </nav>
+
+  <!-- ============================================= -->
+  <!-- KONTEN HALAMAN: Area di bawah navbar           -->
+  <!-- ============================================= -->
+  <!-- Konten dummy untuk melihat efek navbar -->
+  <main class="content">
+    <h1>Selamat Datang!</h1>
+    <p>Ini adalah halaman contoh untuk latihan navbar responsif dengan hamburger menu menggunakan pure CSS.</p>
+    <p>Coba perkecil layar browser Anda untuk melihat hamburger menu muncul.</p>
+  </main>
+
+</body>
+
+</html>
