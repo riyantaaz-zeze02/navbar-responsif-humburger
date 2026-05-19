@@ -1,0 +1,271 @@
+/* ================================================
+   RESET DASAR
+   Menghapus margin, padding bawaan browser,
+   dan menggunakan box-sizing border-box agar
+   padding tidak menambah lebar elemen.
+   ================================================ */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Font dasar untuk seluruh halaman */
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f5f5f5;
+  color: #333;
+}
+
+/* ================================================
+   BAGIAN A: STYLING DESKTOP (DEFAULT)
+   Tampilan ini berlaku untuk semua ukuran layar.
+   Nanti di bagian Media Query, kita akan menimpa
+   (override) beberapa properti untuk layar kecil.
+   ================================================ */
+
+/* --- NAVBAR: Wadah utama navigasi --- */
+/* 
+   Menggunakan Flexbox agar isi navbar bisa diatur:
+   - justify-content: space-between → logo di kiri, menu di kanan.
+   - align-items: center → semua item sejajar vertikal di tengah.
+*/
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #1a1a2e;  /* Warna gelap untuk navbar */
+  padding: 15px 30px;
+  position: relative;         /* Diperlukan agar child absolute bisa diposisikan relatif ke navbar */
+}
+
+/* --- LOGO --- */
+.logo a {
+  color: #e94560;             /* Warna merah/pink untuk logo */
+  text-decoration: none;      /* Hilangkan garis bawah link */
+  font-size: 1.5rem;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+/* --- CHECKBOX: Disembunyikan --- */
+/* 
+   Checkbox ini adalah "otak" dari hamburger menu.
+   Kita sembunyikan secara visual karena user tidak perlu 
+   melihat checkbox-nya. User cukup klik tombol hamburger (label).
+*/
+#menu-toggle {
+  display: none;
+}
+
+/* --- TOMBOL HAMBURGER: Disembunyikan di desktop --- */
+/* 
+   Di layar besar, menu navigasi sudah terlihat semua,
+   jadi tombol hamburger tidak perlu ditampilkan.
+   Tombol ini baru muncul di layar kecil (lihat Media Query).
+*/
+.hamburger-btn {
+  display: none;              /* Sembunyikan di desktop */
+  font-size: 1.8rem;
+  color: #eee;
+  cursor: pointer;            /* Ubah kursor jadi pointer saat hover */
+  user-select: none;          /* Mencegah teks terseleksi saat klik */
+}
+
+/* 
+   Icon close (✕) disembunyikan secara default.
+   Nanti akan ditampilkan saat checkbox tercentang.
+*/
+.icon-close {
+  display: none;
+}
+
+/* --- DAFTAR NAVIGASI (nav-links) --- */
+/* 
+   Di desktop, menu ditampilkan secara horizontal (berjejer).
+   Menggunakan Flexbox dengan arah default (row).
+*/
+.nav-links {
+  display: flex;
+  align-items: center;
+  list-style: none;           /* Hilangkan bullet point dari <ul> */
+  gap: 5px;                   /* Jarak antar item menu */
+}
+
+/* --- LINK NAVIGASI --- */
+.nav-links a {
+  color: #eee;
+  text-decoration: none;
+  padding: 8px 15px;
+  border-radius: 5px;
+  transition: background-color 0.3s ease; /* Animasi halus saat hover */
+}
+
+/* Efek hover: Warna latar berubah saat kursor di atas link */
+.nav-links a:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* --- TOMBOL CTA (Call-To-Action) --- */
+/* 
+   Tombol "Sign Up" diberi tampilan menonjol agar menarik perhatian.
+   Warnanya berbeda dari link biasa.
+*/
+.cta-button {
+  background-color: #e94560;  /* Warna latar merah/pink */
+  color: #fff !important;     /* Teks putih (important untuk menimpa warna link) */
+  padding: 10px 20px !important;
+  border-radius: 25px !important; /* Sudut melengkung besar → bentuk kapsul */
+  font-weight: bold;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+/* Efek hover pada tombol CTA */
+.cta-button:hover {
+  background-color: #c73e54;  /* Warna sedikit lebih gelap saat hover */
+  transform: scale(1.05);     /* Sedikit membesar saat hover */
+}
+
+/* ================================================
+   BAGIAN B: STYLING MOBILE (MEDIA QUERY)
+   
+   @media (max-width: 768px) artinya:
+   "Terapkan CSS di bawah ini HANYA jika lebar layar
+   768 pixel atau kurang (tablet/handphone)."
+   
+   Di sini kita akan:
+   1. Menampilkan tombol hamburger.
+   2. Menyembunyikan menu navigasi secara default.
+   3. Mengubah layout menu menjadi vertikal.
+   ================================================ */
+@media (max-width: 768px) {
+
+  /* Tampilkan tombol hamburger di layar kecil */
+  .hamburger-btn {
+    display: block;
+  }
+
+  /* --- DAFTAR NAVIGASI di MOBILE --- */
+  /* 
+     Menu navigasi diposisikan secara ABSOLUTE 
+     agar "mengambang" di bawah navbar.
+     
+     Secara default, menu ini TERSEMBUNYI:
+     - opacity: 0 → transparan (tidak terlihat).
+     - pointer-events: none → tidak bisa diklik.
+     - transform: translateY(-10px) → sedikit naik ke atas.
+     
+     Saat menu muncul (checkbox tercentang), kita akan 
+     mengubah properti ini agar menu terlihat dan bisa diklik.
+  */
+  .nav-links {
+    position: absolute;
+    top: 100%;                /* Posisi tepat di bawah navbar */
+    left: 0;
+    width: 100%;              /* Lebar penuh */
+    background-color: #16213e; /* Warna latar sedikit berbeda dari navbar */
+    flex-direction: column;   /* Susun item secara vertikal (ke bawah) */
+    align-items: stretch;     /* Item mengisi lebar penuh */
+    gap: 0;
+    padding: 0;
+
+    /* --- Efek transisi untuk animasi halus --- */
+    opacity: 0;               /* Transparan → tidak terlihat */
+    pointer-events: none;     /* Tidak bisa diklik saat tersembunyi */
+    transform: translateY(-10px); /* Sedikit geser ke atas */
+    transition: opacity 0.3s ease,
+                transform 0.3s ease; /* Animasi 0.3 detik saat muncul/hilang */
+  }
+
+  /* Styling link di mobile: padding lebih besar, ada garis pembatas */
+  .nav-links li a {
+    display: block;           /* Agar area klik memenuhi lebar penuh */
+    padding: 15px 30px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05); /* Garis tipis antar item */
+  }
+
+  /* Styling tombol CTA di mobile */
+  .nav-links .cta-button {
+    border-radius: 0 !important;   /* Hilangkan bentuk kapsul di mobile */
+    text-align: center;
+    margin: 0;
+    padding: 15px 30px !important;
+  }
+
+  /* ================================================
+     BAGIAN C: TRIK CSS TOGGLE (INTI INTERAKSI)
+     
+     INI ADALAH BAGIAN PALING PENTING!
+     
+     Cara kerja:
+     ─────────────────────────────────────────────
+     Selector: #menu-toggle:checked ~ .nav-links
+     ─────────────────────────────────────────────
+     
+     Penjelasan per bagian:
+     1. #menu-toggle:checked  
+        → "Ketika checkbox dengan id 'menu-toggle' sedang TERCENTANG..."
+     
+     2. ~ (tilde / general sibling combinator)  
+        → "...cari elemen SAUDARA (sibling) yang ada SETELAHNYA..."
+     
+     3. .nav-links  
+        → "...yaitu elemen dengan class 'nav-links'."
+     
+     Jadi artinya:
+     "Jika checkbox tercentang, maka ubah tampilan .nav-links 
+     yang berada di level HTML yang sama (sibling) setelah checkbox."
+     
+     Saat user mengklik label hamburger:
+     → Checkbox tercentang (checked)
+     → CSS mendeteksi :checked
+     → .nav-links berubah dari tersembunyi menjadi terlihat
+     
+     Saat user mengklik lagi:
+     → Checkbox tidak tercentang (unchecked)
+     → :checked tidak aktif lagi
+     → .nav-links kembali tersembunyi
+     
+     TANPA JAVASCRIPT SAMA SEKALI! 🎉
+     ================================================ */
+  #menu-toggle:checked ~ .nav-links {
+    opacity: 1;               /* Muncul → terlihat */
+    pointer-events: auto;     /* Bisa diklik */
+    transform: translateY(0); /* Kembali ke posisi normal */
+  }
+
+  /* 
+     Saat menu terbuka, ganti icon hamburger (☰) 
+     menjadi icon close (✕) agar user tahu cara menutup menu.
+  */
+  #menu-toggle:checked ~ .hamburger-btn .icon-open {
+    display: none;            /* Sembunyikan icon ☰ */
+  }
+
+  #menu-toggle:checked ~ .hamburger-btn .icon-close {
+    display: inline;          /* Tampilkan icon ✕ */
+  }
+}
+
+/* ================================================
+   KONTEN HALAMAN (Opsional, untuk demo)
+   ================================================ */
+.content {
+  max-width: 800px;
+  margin: 60px auto;
+  padding: 0 20px;
+  text-align: center;
+}
+
+.content h1 {
+  font-size: 2rem;
+  margin-bottom: 15px;
+  color: #1a1a2e;
+}
+
+.content p {
+  font-size: 1.1rem;
+  line-height: 1.8;
+  color: #555;
+  margin-bottom: 10px;
+}
